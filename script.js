@@ -191,6 +191,25 @@ if (weeklyGoalInput) {
     weeklyGoalInput.value = weeklyGoal;
 }
 
+// Save and update weekly workout goal
+if (saveGoalButton && weeklyGoalInput) {
+    saveGoalButton.addEventListener("click", function(event) {
+        event.preventDefault();
+console.log("Save Goal button clicked");
+        const newGoal = Number(weeklyGoalInput.value);
+
+        if (!Number.isInteger(newGoal) || newGoal < 1) {
+            alert("Please enter a valid weekly workout goal.");
+            return;
+        }
+
+        weeklyGoal = newGoal;
+
+        localStorage.setItem("weeklyGoal", String(weeklyGoal));
+
+        updateProgressTracker();
+    });
+}
 
 
 // Update progress tracker
